@@ -317,11 +317,8 @@ h2 { font-size: clamp(1.8rem, 4vw, 2.7rem); font-weight: 700; line-height: 1.2; 
   width: 100%;
   aspect-ratio: 4/5;
   object-fit: cover;
-  object-position: center bottom;
-  /* Fondo claro y suave detrás de la foto para que resalte */
-  background:
-    radial-gradient(circle at 50% 30%, rgba(255, 255, 255, .55), transparent 60%),
-    linear-gradient(160deg, #9ff3ff 0%, #6aa8ff 50%, #b98cff 100%);
+  object-position: center top;
+  background: #3a8aa8; /* mismo tono que el fondo de la foto mientras carga */
 }
 .about-text h2 { margin-bottom: 18px; }
 .about-text p { color: #c6cfdc; margin-bottom: 14px; font-size: 1.05rem; }
