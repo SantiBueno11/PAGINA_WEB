@@ -147,17 +147,59 @@ document.querySelectorAll(".js-whatsapp").forEach((link) => {
   });
 });
 
-document.getElementById("contact-form").addEventListener("submit", (e) => {
+/* =========================================
+   "CONTAME TU IDEA": de los planes al formulario
+========================================= */
+const contactForm = document.getElementById("contact-form");
+const serviceSelect = document.getElementById("form-servicio");
+const planRef = document.getElementById("plan-ref");
+const planRefName = document.getElementById("plan-ref-name");
+let planRefKey = null; // plan que estuvo mirando el cliente (opcional)
+
+function planName(key) {
+  const dict = currentLang === "en" ? en : es;
+  return dict[key] || "";
+}
+
+function showPlanRef() {
+  planRef.hidden = !planRefKey;
+  if (planRefKey) planRefName.textContent = planName(planRefKey);
+}
+
+document.querySelectorAll(".js-idea").forEach((btn) => {
+  btn.addEventListener("click", (e) => {
+    e.preventDefault();
+    if (btn.dataset.service) serviceSelect.value = btn.dataset.service;
+    planRefKey = btn.dataset.planKey || null;
+    showPlanRef();
+    document.getElementById("contacto").scrollIntoView({ behavior: "smooth" });
+    contactForm.classList.remove("flash");
+    setTimeout(() => {
+      contactForm.classList.add("flash");
+      contactForm.querySelector("textarea").focus({ preventScroll: true });
+    }, 700);
+  });
+});
+
+document.getElementById("plan-ref-clear").addEventListener("click", () => {
+  planRefKey = null;
+  showPlanRef();
+});
+
+contactForm.addEventListener("submit", (e) => {
   e.preventDefault();
-  const d = new FormData(e.target);
-  const es = currentLang === "es";
-  const lines = [
-    es ? `¡Hola Santiago! Soy ${d.get("nombre")}.` : `Hi Santiago! I'm ${d.get("nombre")}.`,
-    d.get("negocio") ? (es ? `Mi negocio: ${d.get("negocio")}` : `My business: ${d.get("negocio")}`) : "",
-    (es ? "Necesito: " : "I need: ") + d.get("servicio"),
-    d.get("mensaje") || "",
-  ].filter(Boolean);
-  window.open(waLink(lines.join("\n")), "_blank", "noopener");
+  const d = new FormData(contactForm);
+  const isEs = currentLang === "es";
+  const servicio = serviceSelect.selectedOptions[0].textContent.trim();
+  const datos = [
+    isEs ? `¡Hola Santiago! Soy ${d.get("nombre")}.` : `Hi Santiago! I'm ${d.get("nombre")}.`,
+    d.get("negocio") ? (isEs ? `Mi negocio: ${d.get("negocio")}` : `My business: ${d.get("negocio")}`) : "",
+    (isEs ? "Necesito: " : "I need: ") + servicio,
+    planRefKey ? (isEs ? `Estuve mirando: ${planName(planRefKey)}` : `I was looking at: ${planName(planRefKey)}`) : "",
+  ].filter(Boolean).join("\n");
+  const idea = (isEs ? "Mi idea: " : "My idea: ") + d.get("mensaje").trim();
+  const cierre = isEs ? "¿Qué plan me recomendás?" : "Which plan would you recommend?";
+  window.open(waLink([datos, idea, cierre].join("\n\n")), "_blank", "noopener");
 });
 
 /* =========================================
@@ -182,9 +224,12 @@ const en = {
   "why.f2t": "Perfect on mobile", "why.f2d": "Most of your customers will see you on their phone. It looks great on any screen.",
   "why.f3t": "Fast and simple", "why.f3d": "Lightweight pages that load fast and lead customers straight to contacting you.",
   "why.f4t": "Direct contact", "why.f4d": "You talk to me at all times, on WhatsApp, no middlemen.",
-  "serv.eyebrow": "Services", "serv.title": "Choose the right plan for you",
+  "serv.eyebrow": "Services", "serv.title": "What I can do for you",
+  "advice.title": "Not sure which plan to choose? Don't worry.",
+  "advice.text": "The plans are just a guide. Tell me your idea and I'll recommend the one that fits what you need, so you don't overpay or fall short.",
+  "advice.cta": "Tell me your idea",
   "tab.web": "Websites", "tab.video": "Video Editing", "tab.flyer": "Flyers & Logos",
-  "plan.cta": "Get a quote", "plan.popular": "Most popular",
+  "plan.cta": "Tell me your idea", "plan.popular": "Most popular",
   "plan.quote": "Price based on your project · free quote",
   "web.b.t": "Basic Plan", "web.b.d": "Ideal if you're just starting your online presence.",
   "web.b.1": "Presentation page with logo and description", "web.b.2": "WhatsApp contact section", "web.b.3": "Mobile-friendly design",
@@ -207,7 +252,7 @@ const en = {
   "serv.combo": "Need website + video + design? Let's put together a custom bundle with a discount.", "serv.combo.cta": "Ask me",
   "proc.eyebrow": "How I work", "proc.title": "From idea to live website in 4 steps",
   "proc.1t": "We talk", "proc.1d": "You tell me about your business, what you need and what you like.",
-  "proc.2t": "Proposal", "proc.2d": "I show you an initial design and we fine-tune it together.",
+  "proc.2t": "I recommend a plan", "proc.2d": "Based on your idea I tell you which plan you need and send you a quote, no strings attached.",
   "proc.3t": "Development", "proc.3d": "I build your site and keep you updated along the way.",
   "proc.4t": "Launch!", "proc.4d": "We publish your website and I show you how to make the most of it.",
   "faq.eyebrow": "FAQ", "faq.title": "Got questions?",
@@ -217,12 +262,14 @@ const en = {
   "faq.q4": "How do I pay?", "faq.a4": "We arrange it on WhatsApp. Usually part is paid upfront and the rest on delivery.",
   "faq.q5": "Are domain and hosting included?", "faq.a5": "I'll advise you on the best option for your business and help you set it up. We'll discuss it when putting together the quote.",
   "contact.eyebrow": "Contact", "contact.title": "Shall we start your project?",
-  "contact.sub": "Fill out the form and you'll get a ready-to-send WhatsApp message. I'll get back to you as soon as possible.",
+  "contact.sub": "Tell me your idea and I'll reply on WhatsApp with the plan that best fits you and its quote. You don't need to know which plan to choose.",
   "form.name": "Your name", "form.name.ph": "e.g. John Smith",
   "form.biz": "Your business", "form.biz.ph": "e.g. Corner Bakery",
   "form.service": "What do you need?", "form.opt1": "Website", "form.opt2": "Video editing", "form.opt3": "Flyers & logos", "form.opt4": "A bundle / not sure yet",
-  "form.msg": "Tell me a bit more", "form.msg.ph": "What would you like to achieve?",
-  "form.send": "Send via WhatsApp",
+  "form.ref": "You were looking at:",
+  "form.msg": "Tell me your idea", "form.msg.ph": "What does your business do? What would you like the website to have? Is there a website you like as an example?",
+  "form.send": "Send my idea via WhatsApp",
+  "form.note": "I'll reply with the plan that best fits you. No strings attached.",
 };
 
 // Guardamos el español original del HTML
@@ -245,6 +292,7 @@ function setLang(lang) {
   });
   document.querySelectorAll(".lang-toggle span").forEach((s) => s.classList.toggle("active", s.dataset.lang === lang));
   charIndex = 0; deleting = false;
+  showPlanRef();
 }
 
 document.getElementById("lang-toggle").addEventListener("click", () => setLang(currentLang === "es" ? "en" : "es"));

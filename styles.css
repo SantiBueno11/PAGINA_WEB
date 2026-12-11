@@ -357,6 +357,60 @@ h2 { font-size: clamp(1.8rem, 4vw, 2.7rem); font-weight: 700; line-height: 1.2; 
 .feature h3 { font-size: 1.15rem; margin-bottom: 8px; }
 .feature p { color: var(--muted); font-size: .95rem; }
 
+/* Aviso "contame tu idea" */
+.advice {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  max-width: 900px;
+  margin: -14px auto 40px;
+  padding: 22px 26px;
+  border-color: rgba(0, 229, 255, .35);
+  background: linear-gradient(120deg, rgba(0, 229, 255, .12), rgba(168, 85, 247, .10)), var(--glass);
+}
+.advice > i {
+  font-size: 1.4rem;
+  color: #ffd84d;
+  width: 52px; height: 52px;
+  flex-shrink: 0;
+  display: grid; place-items: center;
+  border-radius: 14px;
+  background: rgba(255, 216, 77, .12);
+}
+.advice strong { display: block; font-size: 1.05rem; margin-bottom: 2px; }
+.advice p { color: #c6cfdc; font-size: .93rem; }
+.advice .btn { flex-shrink: 0; padding: 12px 22px; }
+
+/* Plan que miró el cliente (en el formulario) */
+.plan-ref {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: .9rem;
+  color: #c6cfdc;
+  background: var(--cyan-soft);
+  border: 1px solid rgba(0, 229, 255, .3);
+}
+.plan-ref[hidden] { display: none; }
+.plan-ref i { color: var(--cyan); }
+.plan-ref strong { color: var(--text); }
+.plan-ref button {
+  margin-left: auto;
+  background: none;
+  border: 0;
+  color: var(--muted);
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.plan-ref button:hover { color: #fff; }
+.form-note { text-align: center; font-size: .85rem; color: var(--muted); }
+.form-note i { color: #25d366; margin-right: 4px; }
+.contact-form.flash { animation: flash 1.2s ease; }
+@keyframes flash { 30% { box-shadow: 0 0 0 3px var(--cyan); border-radius: 14px; } }
+
 /* =========================================
    TABS + PLANES
 ========================================= */
@@ -706,6 +760,8 @@ footer { border-top: 1px solid var(--border); background: rgba(5, 7, 13, .85); b
   .stat { display: flex; align-items: center; gap: 14px; text-align: left; }
   .stat strong { font-size: 1.6rem; min-width: 70px; }
   .hero-ctas .btn { width: 100%; }
+  .advice { flex-direction: column; text-align: center; margin-top: -20px; }
+  .advice .btn { width: 100%; }
   .tabs { border-radius: 18px; width: 100%; }
   .tab { flex: 1 1 100%; }
   .combo-note { border-radius: 18px; }
