@@ -258,7 +258,8 @@ button { font-family: inherit; }
   backdrop-filter: blur(10px);
 }
 .stat strong { display: block; font-size: 2rem; color: var(--cyan); line-height: 1.1; }
-.stat span { font-size: .85rem; color: var(--muted); }
+.stat > span { font-size: .85rem; color: var(--muted); }
+.stat strong .counter { font-size: inherit; color: inherit; }
 
 .scroll-hint {
   position: absolute;
@@ -267,6 +268,7 @@ button { font-family: inherit; }
   transform: translateX(-50%);
   color: var(--muted);
   font-size: 1.2rem;
+  padding: 12px 16px;
   animation: bounce 2s infinite;
 }
 @keyframes bounce { 50% { transform: translate(-50%, 8px); } }
@@ -551,7 +553,7 @@ h2 { font-size: clamp(1.8rem, 4vw, 2.7rem); font-weight: 700; line-height: 1.2; 
   color: #c6cfdc;
 }
 .combo-note i { color: var(--orange); margin-right: 6px; }
-.combo-note a { color: var(--cyan); font-weight: 600; margin-left: 6px; }
+.combo-note a { color: var(--cyan); font-weight: 600; margin-left: 6px; display: inline-block; padding: 8px 4px; }
 .combo-note a:hover { text-decoration: underline; }
 
 /* =========================================
@@ -755,7 +757,9 @@ footer { border-top: 1px solid var(--border); background: rgba(5, 7, 13, .85); b
   .features, .steps { grid-template-columns: 1fr; }
   .stats { grid-template-columns: 1fr; gap: 10px; }
   .stat { display: flex; align-items: center; gap: 14px; text-align: left; }
-  .stat strong { font-size: 1.6rem; min-width: 70px; }
+  .stat { padding: 14px 18px; }
+  .stat strong { font-size: 1.7rem; min-width: 84px; }
+  .stat > span { font-size: .95rem; }
   .hero-ctas .btn { width: 100%; }
   .advice { flex-direction: column; text-align: center; margin-top: -20px; }
   .advice .btn { width: 100%; }
