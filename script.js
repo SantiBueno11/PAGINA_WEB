@@ -137,13 +137,13 @@ typeLoop();
    WHATSAPP
 ========================================= */
 document.querySelectorAll(".js-whatsapp").forEach((link) => {
-  link.addEventListener("click", (e) => {
-    e.preventDefault();
-    const plan = link.dataset.plan;
+  // El link ya funciona solo (tiene el href de WhatsApp en el HTML).
+  // Acá solo adaptamos el mensaje al idioma elegido antes de que se abra.
+  link.addEventListener("click", () => {
     const msg = currentLang === "es"
-      ? (plan ? `¡Hola Santiago! Me interesa el ${plan}. ¿Me pasás más info?` : "¡Hola Santiago! Vi tu página y quiero consultarte por un proyecto.")
-      : (plan ? `Hi Santiago! I'm interested in the ${plan}. Can you tell me more?` : "Hi Santiago! I saw your website and I'd like to ask about a project.");
-    window.open(waLink(msg), "_blank", "noopener");
+      ? "¡Hola Santiago! Vi tu página y quiero consultarte por un proyecto."
+      : "Hi Santiago! I saw your website and I'd like to ask about a project.";
+    link.href = waLink(msg);
   });
 });
 
