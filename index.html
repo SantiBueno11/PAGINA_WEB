@@ -3,180 +3,427 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lanzamiento Web – Páginas para emprendedores</title>
+  <title>Lanzamiento Web – Páginas web, video y diseño para emprendedores</title>
+  <meta name="description" content="Santiago Bueno – Lanzamiento Web. Páginas web profesionales, edición de video y diseño gráfico para emprendedores y pequeños negocios.">
+  <meta name="theme-color" content="#05070d">
+  <meta property="og:title" content="Lanzamiento Web – Santiago Bueno">
+  <meta property="og:description" content="Páginas web profesionales para emprendedores y pequeños negocios.">
+  <meta property="og:image" content="images/logo_LW.png">
+  <link rel="icon" type="image/png" href="images/logo_LW.png">
 
-  <!-- Fuentes y estilos -->
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="styles.css">
-
-  <!-- Iconos de Font Awesome (para WhatsApp y otros) -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
 
 <body>
-  <!-- === INTRO ANIMADA === -->
-<div id="intro">
-  <img src="images/logo_LW.png" alt="Logo LW" class="intro-logo">
-</div>
+  <!-- ========== INTRO ========== -->
+  <div id="intro" aria-hidden="true">
+    <img src="images/logo_LW.png" alt="" class="intro-logo">
+    <div class="intro-bar"><span></span></div>
+  </div>
 
-  <!-- === VIDEO DE FONDO === -->
-  <video autoplay muted loop id="video-fondo">
+  <!-- ========== VIDEO DE FONDO ========== -->
+  <video autoplay muted loop playsinline id="video-fondo" aria-hidden="true">
     <source src="images/programacion_video.mp4" type="video/mp4">
-    Tu navegador no soporta videos en HTML5.
   </video>
+  <div class="bg-overlay" aria-hidden="true"></div>
 
-  <header id="inicio">
-  <div class="header-content">
-    <img src="images/logo_LW.png" alt="Logo Lanzamiento Web" class="logo-lw">
-    <h1>Lanzamiento Web</h1>
-    <p>Páginas web profesionales para emprendedores y pequeños negocios</p>
-  </div>
-<!-- === SELECTOR DE IDIOMA === -->
-<div class="language-selector">
-  <select id="language" onchange="cambiarIdioma()">
-    <option value="es" selected>🇪🇸 Español</option>
-    <option value="en">🇺🇸 English</option>
-  </select>
-</div>
-
-
-</header>
-<!-- === SECCIÓN SOBRE MÍ === -->
-<section class="about">
-  <div class="about-container">
-    <div class="about-text">
-      <h2>Sobre mí</h2>
-      <p>
-        ¡Hola! Soy <strong>Santiago Bueno</strong>, tengo <strong>23 años</strong> y actualmente estoy 
-        estudiando la carrera de <strong>Tecnicatura Universitaria en Desarrollo de Software</strong>.  
-        Me apasiona crear páginas web modernas, funcionales y adaptadas a las necesidades de cada cliente.  
-        Busco ayudar a emprendedores y negocios a construir su presencia digital de una manera profesional 
-        y atractiva.
-      </p>
-    </div>
-    <div class="about-photo">
-      <img src="images/Yo.png" alt="Foto de Santiago Bueno" class="perfil-foto">
-    </div>
-  </div>
-</section>
-
-
-  <!-- === SERVICIOS / PAQUETES === -->
-  <section class="services">
-  <h2>Mis Paquetes</h2>
-  <div class="cards">
-
-    <!-- Plan Básico -->
-    <div class="card basico">
-      <h3>Plan Básico</h3>
-      <ul>
-        <li>Página de presentación con logo y descripción</li>
-        <li>Sección de contacto con WhatsApp</li>
-        <li>Diseño adaptado a celulares</li>
-      </ul>
-      <div class="card-footer">
-        <div class="price">$100.000</div>
-        <p class="descripcion">
-          Ideal para quienes comienzan su presencia online. Incluye una página profesional
-          con tu logo, descripción y contacto por WhatsApp. Perfecto para mostrar tu negocio
-          de forma simple y moderna.
-        </p>
-        <button onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLSfyYumcDKm0TiTBAfMRjU7OWAuCFl1eRd24lPNiwvJhSok-yw/viewform?usp=dialog)')">Contactar</button>
-
-      </div>
-    </div>
-
-    <!-- Plan Intermedio -->
-    <div class="card intermedio">
-      <h3>Plan Intermedio</h3>
-      <ul>
-        <li>Galería de productos o servicios</li>
-        <li>Enlaces a redes sociales</li>
-        <li>Diseño más personalizado</li>
-      </ul>
-      <div class="card-footer">
-        <div class="price">$200.000</div>
-        <p class="descripcion">
-          Pensado para quienes quieren dar un paso más. Agrega galería de productos,
-          redes sociales y un diseño más personalizado. Ideal para destacar tu marca con estilo.
-        </p>
-        <button onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLSdg1vK9OaNWqGwcNGLBNDItmAvuGtxCdYaiZPNzPdIzN_jFHQ/viewform?usp=dialog')">Contactar</button>
-
-      </div>
-    </div>
-
-    <!-- Plan Avanzado -->
-    <div class="card avanzado">
-      <h3>Plan Avanzado</h3>
-      <ul>
-        <li>Formulario avanzado o reservas</li>
-        <li>Animaciones y efectos visuales</li>
-        <li>Optimización de velocidad y soporte 30 días</li>
-      </ul>
-      <div class="card-footer">
-        <div class="price">$350.000</div>
-        <p class="descripcion">
-          Perfecto para negocios que buscan destacar. Incluye formularios avanzados,
-          animaciones, optimización y soporte técnico por 30 días. Tu web se verá moderna,
-          rápida y profesional.
-        </p>
-        <button onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLSdRutgYdUrljaLxOcoCDa2A1dao18XIzy7f9TtFFMrd-g9X3g/viewform?usp=dialog')">
-  Contactar
-</button>
-
-
-      </div>
-    </div>
-
-  </div>
-</section>
-
-
-  <!-- === PIE DE PÁGINA === -->
-  <footer>
-    <p>© 2025 LM Web Design | 
-      <a href="https://wa.me/2645875143" target="_blank">
-        Contactame por WhatsApp
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#inicio" class="nav-brand">
+        <img src="images/logo_LW.png" alt="Logo Lanzamiento Web">
+        <span>Lanzamiento<strong>Web</strong></span>
       </a>
-    </p>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#inicio" data-i18n="nav.inicio">Inicio</a></li>
+        <li><a href="#sobre-mi" data-i18n="nav.sobre">Sobre mí</a></li>
+        <li><a href="#servicios" data-i18n="nav.servicios">Servicios</a></li>
+        <li><a href="#proceso" data-i18n="nav.proceso">Cómo trabajo</a></li>
+        <li><a href="#faq" data-i18n="nav.faq">Preguntas</a></li>
+        <li><a href="#contacto" class="nav-cta" data-i18n="nav.contacto">Contacto</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="lang-toggle" id="lang-toggle" aria-label="Cambiar idioma">
+          <span data-lang="es" class="active">ES</span><span data-lang="en">EN</span>
+        </button>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== HERO ========== -->
+  <header class="hero" id="inicio">
+    <div class="hero-content">
+      <span class="badge reveal"><span class="dot"></span> <span data-i18n="hero.badge">Disponible para nuevos proyectos</span></span>
+      <img src="images/logo_LW.png" alt="Logo Lanzamiento Web" class="hero-logo reveal">
+      <h1 class="reveal">
+        <span data-i18n="hero.title1">Llevá tu negocio</span><br>
+        <span data-i18n="hero.title2">a internet con una web para</span>
+        <span class="typed" id="typed"></span><span class="cursor">|</span>
+      </h1>
+      <p class="hero-sub reveal" data-i18n="hero.sub">
+        Páginas web profesionales, edición de video y diseño gráfico para emprendedores y pequeños negocios.
+        Rápido, a medida y a un precio justo.
+      </p>
+      <div class="hero-ctas reveal">
+        <a href="#servicios" class="btn btn-primary"><i class="fas fa-rocket"></i> <span data-i18n="hero.cta1">Ver planes</span></a>
+        <a href="#" class="btn btn-ghost js-whatsapp"><i class="fab fa-whatsapp"></i> <span data-i18n="hero.cta2">Hablemos por WhatsApp</span></a>
+      </div>
+
+      <div class="stats reveal">
+        <div class="stat"><strong><span class="counter" data-target="3">0</span></strong><span data-i18n="stats.servicios">servicios en un solo lugar</span></div>
+        <div class="stat"><strong><span class="counter" data-target="100">0</span>%</strong><span data-i18n="stats.responsive">adaptado a celulares</span></div>
+        <div class="stat"><strong><span class="counter" data-target="30">0</span></strong><span data-i18n="stats.soporte">días de soporte (Plan Avanzado)</span></div>
+      </div>
+    </div>
+    <a href="#sobre-mi" class="scroll-hint" aria-label="Bajar"><i class="fas fa-chevron-down"></i></a>
+  </header>
+
+  <main>
+    <!-- ========== SOBRE MÍ ========== -->
+    <section id="sobre-mi" class="section">
+      <div class="glass about reveal">
+        <div class="about-photo">
+          <div class="photo-frame">
+            <img src="images/Yo_retocada.png" alt="Foto de Santiago Bueno">
+          </div>
+        </div>
+        <div class="about-text">
+          <span class="eyebrow" data-i18n="about.eyebrow">Sobre mí</span>
+          <h2 data-i18n="about.title">Hola, soy Santiago 👋</h2>
+          <p data-i18n="about.p1">
+            Tengo <strong>24 años</strong> y estudio la <strong>Tecnicatura Universitaria en Desarrollo de Software</strong>.
+            Me apasiona crear páginas web modernas, funcionales y pensadas para las necesidades de cada cliente.
+          </p>
+          <p data-i18n="about.p2">
+            Mi objetivo es ayudar a emprendedores y negocios a construir su presencia digital de forma profesional y atractiva,
+            con un trato cercano y sin vueltas: hablás directamente conmigo de principio a fin.
+          </p>
+          <div class="chips">
+            <span class="chip"><i class="fab fa-html5"></i> HTML</span>
+            <span class="chip"><i class="fab fa-css3-alt"></i> CSS</span>
+            <span class="chip"><i class="fab fa-js"></i> JavaScript</span>
+            <span class="chip"><i class="fas fa-mobile-screen"></i> Responsive</span>
+            <span class="chip"><i class="fas fa-magnifying-glass"></i> SEO</span>
+            <span class="chip"><i class="fas fa-film"></i> <span data-i18n="chip.video">Edición de video</span></span>
+            <span class="chip"><i class="fas fa-pen-nib"></i> <span data-i18n="chip.diseno">Diseño gráfico</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== POR QUÉ ELEGIRME ========== -->
+    <section class="section">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="why.eyebrow">Por qué elegirme</span>
+        <h2 data-i18n="why.title">Una web que trabaja para tu negocio</h2>
+      </div>
+      <div class="features">
+        <div class="feature glass reveal">
+          <i class="fas fa-wand-magic-sparkles"></i>
+          <h3 data-i18n="why.f1t">Diseño a medida</h3>
+          <p data-i18n="why.f1d">Nada de plantillas genéricas: tu página refleja la identidad de tu marca.</p>
+        </div>
+        <div class="feature glass reveal">
+          <i class="fas fa-mobile-screen-button"></i>
+          <h3 data-i18n="why.f2t">Perfecta en celulares</h3>
+          <p data-i18n="why.f2d">La mayoría de tus clientes te van a ver desde el teléfono. Se ve impecable en cualquier pantalla.</p>
+        </div>
+        <div class="feature glass reveal">
+          <i class="fas fa-bolt"></i>
+          <h3 data-i18n="why.f3t">Rápida y simple</h3>
+          <p data-i18n="why.f3d">Páginas livianas que cargan rápido y llevan a tus clientes directo a contactarte.</p>
+        </div>
+        <div class="feature glass reveal">
+          <i class="fas fa-handshake"></i>
+          <h3 data-i18n="why.f4t">Trato directo</h3>
+          <p data-i18n="why.f4d">Hablás conmigo en todo momento, por WhatsApp, sin intermediarios.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SERVICIOS ========== -->
+    <section id="servicios" class="section">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="serv.eyebrow">Servicios</span>
+        <h2 data-i18n="serv.title">Elegí el plan ideal para vos</h2>
+      </div>
+
+      <div class="tabs reveal" role="tablist">
+        <button class="tab active" data-tab="web" role="tab"><i class="fas fa-code"></i> <span data-i18n="tab.web">Páginas Web</span></button>
+        <button class="tab" data-tab="video" role="tab"><i class="fas fa-video"></i> <span data-i18n="tab.video">Edición de Video</span></button>
+        <button class="tab" data-tab="flyer" role="tab"><i class="fas fa-palette"></i> <span data-i18n="tab.flyer">Flyers y Logos</span></button>
+      </div>
+
+      <!-- Páginas web -->
+      <div class="tab-panel active" id="panel-web" data-theme="web">
+        <div class="plans">
+          <article class="plan">
+            <h3 data-i18n="web.b.t">Plan Básico</h3>
+            <p class="plan-desc" data-i18n="web.b.d">Ideal para quienes comienzan su presencia online.</p>
+            <ul>
+              <li data-i18n="web.b.1">Página de presentación con logo y descripción</li>
+              <li data-i18n="web.b.2">Sección de contacto con WhatsApp</li>
+              <li data-i18n="web.b.3">Diseño adaptado a celulares</li>
+            </ul>
+            <p class="plan-quote"><i class="fas fa-comments-dollar"></i> <span data-i18n="plan.quote">Precio según tu proyecto · presupuesto sin cargo</span></p>
+            <a class="btn btn-plan" target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSfyYumcDKm0TiTBAfMRjU7OWAuCFl1eRd24lPNiwvJhSok-yw/viewform?usp=dialog" data-i18n="plan.cta">Pedir presupuesto</a>
+          </article>
+
+          <article class="plan featured">
+            <span class="ribbon" data-i18n="plan.popular">Más elegido</span>
+            <h3 data-i18n="web.i.t">Plan Intermedio</h3>
+            <p class="plan-desc" data-i18n="web.i.d">Para dar un paso más y destacar tu marca con estilo.</p>
+            <ul>
+              <li data-i18n="web.i.0">Todo lo del Plan Básico</li>
+              <li data-i18n="web.i.1">Galería de productos o servicios</li>
+              <li data-i18n="web.i.2">Enlaces a redes sociales</li>
+              <li data-i18n="web.i.3">Diseño más personalizado</li>
+            </ul>
+            <p class="plan-quote"><i class="fas fa-comments-dollar"></i> <span data-i18n="plan.quote">Precio según tu proyecto · presupuesto sin cargo</span></p>
+            <a class="btn btn-plan" target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSdg1vK9OaNWqGwcNGLBNDItmAvuGtxCdYaiZPNzPdIzN_jFHQ/viewform?usp=dialog" data-i18n="plan.cta">Pedir presupuesto</a>
+          </article>
+
+          <article class="plan">
+            <h3 data-i18n="web.a.t">Plan Avanzado</h3>
+            <p class="plan-desc" data-i18n="web.a.d">Para negocios que buscan una web moderna, rápida y profesional.</p>
+            <ul>
+              <li data-i18n="web.a.0">Todo lo del Plan Intermedio</li>
+              <li data-i18n="web.a.1">Formulario avanzado o reservas</li>
+              <li data-i18n="web.a.2">Animaciones y efectos visuales</li>
+              <li data-i18n="web.a.3">Optimización de velocidad y soporte 30 días</li>
+            </ul>
+            <p class="plan-quote"><i class="fas fa-comments-dollar"></i> <span data-i18n="plan.quote">Precio según tu proyecto · presupuesto sin cargo</span></p>
+            <a class="btn btn-plan" target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSdRutgYdUrljaLxOcoCDa2A1dao18XIzy7f9TtFFMrd-g9X3g/viewform?usp=dialog" data-i18n="plan.cta">Pedir presupuesto</a>
+          </article>
+        </div>
+      </div>
+
+      <!-- Video -->
+      <div class="tab-panel" id="panel-video" data-theme="video">
+        <div class="plans">
+          <article class="plan">
+            <h3 data-i18n="vid.b.t">Plan Reel</h3>
+            <p class="plan-desc" data-i18n="vid.b.d">Perfecto para TikToks, Reels o Shorts que captan la atención.</p>
+            <ul>
+              <li data-i18n="vid.b.1">Edición de 1 video corto (hasta 1 min)</li>
+              <li data-i18n="vid.b.2">Cortes y transiciones ágiles</li>
+              <li data-i18n="vid.b.3">Música de fondo sin copyright</li>
+            </ul>
+            <p class="plan-quote"><i class="fas fa-comments-dollar"></i> <span data-i18n="plan.quote">Precio según tu proyecto · presupuesto sin cargo</span></p>
+            <a class="btn btn-plan" target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSfyYumcDKm0TiTBAfMRjU7OWAuCFl1eRd24lPNiwvJhSok-yw/viewform?usp=dialog" data-i18n="plan.cta">Pedir presupuesto</a>
+          </article>
+
+          <article class="plan featured">
+            <span class="ribbon" data-i18n="plan.popular">Más elegido</span>
+            <h3 data-i18n="vid.i.t">Plan Contenido</h3>
+            <p class="plan-desc" data-i18n="vid.i.d">Ideal para YouTube, tutoriales o contenido corporativo.</p>
+            <ul>
+              <li data-i18n="vid.i.1">Edición de video de hasta 10 min</li>
+              <li data-i18n="vid.i.2">Corrección de color básica</li>
+              <li data-i18n="vid.i.3">Gráficos y textos simples</li>
+            </ul>
+            <p class="plan-quote"><i class="fas fa-comments-dollar"></i> <span data-i18n="plan.quote">Precio según tu proyecto · presupuesto sin cargo</span></p>
+            <a class="btn btn-plan" target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSdg1vK9OaNWqGwcNGLBNDItmAvuGtxCdYaiZPNzPdIzN_jFHQ/viewform?usp=dialog" data-i18n="plan.cta">Pedir presupuesto</a>
+          </article>
+
+          <article class="plan">
+            <h3 data-i18n="vid.a.t">Plan Premium</h3>
+            <p class="plan-desc" data-i18n="vid.a.d">El paquete completo para videoclips, anuncios y proyectos de máxima calidad.</p>
+            <ul>
+              <li data-i18n="vid.a.1">Edición avanzada (multicámara)</li>
+              <li data-i18n="vid.a.2">Efectos visuales y motion graphics</li>
+              <li data-i18n="vid.a.3">Corrección de color profesional</li>
+            </ul>
+            <p class="plan-quote"><i class="fas fa-comments-dollar"></i> <span data-i18n="plan.quote">Precio según tu proyecto · presupuesto sin cargo</span></p>
+            <a class="btn btn-plan" target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSdRutgYdUrljaLxOcoCDa2A1dao18XIzy7f9TtFFMrd-g9X3g/viewform?usp=dialog" data-i18n="plan.cta">Pedir presupuesto</a>
+          </article>
+        </div>
+      </div>
+
+      <!-- Diseño -->
+      <div class="tab-panel" id="panel-flyer" data-theme="flyer">
+        <div class="plans">
+          <article class="plan">
+            <h3 data-i18n="fly.b.t">Pack Flyers</h3>
+            <p class="plan-desc" data-i18n="fly.b.d">Piezas listas para promocionar tu negocio en redes.</p>
+            <ul>
+              <li data-i18n="fly.b.1">3 flyers o posteos para redes</li>
+              <li data-i18n="fly.b.2">Formato feed e historias</li>
+              <li data-i18n="fly.b.3">2 rondas de cambios</li>
+            </ul>
+            <p class="plan-quote"><i class="fas fa-comments-dollar"></i> <span data-i18n="plan.quote">Precio según tu proyecto · presupuesto sin cargo</span></p>
+            <a class="btn btn-plan js-whatsapp" href="#" data-plan="Pack Flyers" data-i18n="plan.cta">Pedir presupuesto</a>
+          </article>
+
+          <article class="plan featured">
+            <span class="ribbon" data-i18n="plan.popular">Más elegido</span>
+            <h3 data-i18n="fly.i.t">Pack Logo</h3>
+            <p class="plan-desc" data-i18n="fly.i.d">Definí la identidad de tu marca.</p>
+            <ul>
+              <li data-i18n="fly.i.1">Diseño de logo (3 propuestas)</li>
+              <li data-i18n="fly.i.2">Manual de marca básico</li>
+              <li data-i18n="fly.i.3">Formatos para web y redes</li>
+            </ul>
+            <p class="plan-quote"><i class="fas fa-comments-dollar"></i> <span data-i18n="plan.quote">Precio según tu proyecto · presupuesto sin cargo</span></p>
+            <a class="btn btn-plan js-whatsapp" href="#" data-plan="Pack Logo" data-i18n="plan.cta">Pedir presupuesto</a>
+          </article>
+
+          <article class="plan">
+            <h3 data-i18n="fly.a.t">Pack Marca Completa</h3>
+            <p class="plan-desc" data-i18n="fly.a.d">Logo, piezas gráficas y todo lo que tu marca necesita para arrancar.</p>
+            <ul>
+              <li data-i18n="fly.a.1">Todo lo del Pack Logo</li>
+              <li data-i18n="fly.a.2">5 flyers o posteos para redes</li>
+              <li data-i18n="fly.a.3">Portadas y fotos de perfil para redes</li>
+            </ul>
+            <p class="plan-quote"><i class="fas fa-comments-dollar"></i> <span data-i18n="plan.quote">Precio según tu proyecto · presupuesto sin cargo</span></p>
+            <a class="btn btn-plan js-whatsapp" href="#" data-plan="Pack Marca Completa" data-i18n="plan.cta">Pedir presupuesto</a>
+          </article>
+        </div>
+      </div>
+
+      <p class="combo-note reveal">
+        <i class="fas fa-gift"></i>
+        <span data-i18n="serv.combo">¿Necesitás web + video + diseño? Armamos un combo a medida con descuento.</span>
+        <a href="#contacto" data-i18n="serv.combo.cta">Consultame</a>
+      </p>
+    </section>
+
+    <!-- ========== PROCESO ========== -->
+    <section id="proceso" class="section">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="proc.eyebrow">Cómo trabajo</span>
+        <h2 data-i18n="proc.title">De la idea a tu web online en 4 pasos</h2>
+      </div>
+      <ol class="steps">
+        <li class="step glass reveal">
+          <span class="step-num">01</span>
+          <i class="fas fa-comments"></i>
+          <h3 data-i18n="proc.1t">Charlamos</h3>
+          <p data-i18n="proc.1d">Me contás sobre tu negocio, qué necesitás y qué te gusta.</p>
+        </li>
+        <li class="step glass reveal">
+          <span class="step-num">02</span>
+          <i class="fas fa-pencil-ruler"></i>
+          <h3 data-i18n="proc.2t">Propuesta</h3>
+          <p data-i18n="proc.2d">Te muestro un diseño inicial y lo ajustamos juntos.</p>
+        </li>
+        <li class="step glass reveal">
+          <span class="step-num">03</span>
+          <i class="fas fa-laptop-code"></i>
+          <h3 data-i18n="proc.3t">Desarrollo</h3>
+          <p data-i18n="proc.3d">Construyo tu página y te voy mostrando los avances.</p>
+        </li>
+        <li class="step glass reveal">
+          <span class="step-num">04</span>
+          <i class="fas fa-rocket"></i>
+          <h3 data-i18n="proc.4t">¡Lanzamiento!</h3>
+          <p data-i18n="proc.4d">Publicamos tu web y te explico cómo sacarle provecho.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ========== FAQ ========== -->
+    <section id="faq" class="section">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="faq.eyebrow">Preguntas frecuentes</span>
+        <h2 data-i18n="faq.title">Resolvé tus dudas</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq glass reveal">
+          <summary data-i18n="faq.q1">¿Cuánto tarda en estar lista mi página?</summary>
+          <p data-i18n="faq.a1">Depende del plan y de qué tan rápido tengamos el contenido (textos, fotos, logo). Un Plan Básico suele estar listo en pocos días.</p>
+        </details>
+        <details class="faq glass reveal">
+          <summary data-i18n="faq.q2">¿Necesito tener logo, textos y fotos?</summary>
+          <p data-i18n="faq.a2">Ayuda mucho, pero no es obligatorio. Si no tenés logo puedo diseñarlo (Pack Logo), y te ayudo a armar los textos.</p>
+        </details>
+        <details class="faq glass reveal">
+          <summary data-i18n="faq.q3">¿Puedo pedir cambios?</summary>
+          <p data-i18n="faq.a3">¡Sí! Durante el proceso vamos ajustando el diseño juntos hasta que te guste.</p>
+        </details>
+        <details class="faq glass reveal">
+          <summary data-i18n="faq.q4">¿Cómo se paga?</summary>
+          <p data-i18n="faq.a4">Lo coordinamos por WhatsApp. Generalmente se abona una parte al comenzar y el resto al entregar.</p>
+        </details>
+        <details class="faq glass reveal">
+          <summary data-i18n="faq.q5">¿El dominio y el hosting están incluidos?</summary>
+          <p data-i18n="faq.a5">Te asesoro para elegir la mejor opción según tu negocio y te ayudo a configurarlo. Lo charlamos al armar el presupuesto.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ========== CONTACTO ========== -->
+    <section id="contacto" class="section">
+      <div class="glass contact reveal">
+        <div class="contact-info">
+          <span class="eyebrow" data-i18n="contact.eyebrow">Contacto</span>
+          <h2 data-i18n="contact.title">¿Arrancamos tu proyecto?</h2>
+          <p data-i18n="contact.sub">Completá el formulario y te llega un mensaje listo para enviarme por WhatsApp. Te respondo lo antes posible.</p>
+          <ul class="contact-links">
+            <li><a href="#" class="js-whatsapp"><i class="fab fa-whatsapp"></i> +54 9 264 587-5143</a></li>
+            <li><a href="mailto:lanzamientoweb25@gmail.com"><i class="fas fa-envelope"></i> lanzamientoweb25@gmail.com</a></li>
+            <li><a href="https://www.instagram.com/Lanzamiento.Web" target="_blank" rel="noopener"><i class="fab fa-instagram"></i> @Lanzamiento.Web</a></li>
+          </ul>
+        </div>
+
+        <form class="contact-form" id="contact-form">
+          <label>
+            <span data-i18n="form.name">Tu nombre</span>
+            <input type="text" name="nombre" required data-i18n-ph="form.name.ph" placeholder="Ej: Juan Pérez">
+          </label>
+          <label>
+            <span data-i18n="form.biz">Tu negocio o emprendimiento</span>
+            <input type="text" name="negocio" data-i18n-ph="form.biz.ph" placeholder="Ej: Panadería La Esquina">
+          </label>
+          <label>
+            <span data-i18n="form.service">¿Qué necesitás?</span>
+            <select name="servicio">
+              <option data-i18n="form.opt1">Página web</option>
+              <option data-i18n="form.opt2">Edición de video</option>
+              <option data-i18n="form.opt3">Flyers y logos</option>
+              <option data-i18n="form.opt4">Un combo / no estoy seguro</option>
+            </select>
+          </label>
+          <label>
+            <span data-i18n="form.msg">Contame un poco más</span>
+            <textarea name="mensaje" rows="4" data-i18n-ph="form.msg.ph" placeholder="¿Qué te gustaría lograr?"></textarea>
+          </label>
+          <button type="submit" class="btn btn-primary btn-block"><i class="fab fa-whatsapp"></i> <span data-i18n="form.send">Enviar por WhatsApp</span></button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <div class="footer-inner">
+      <a href="#inicio" class="nav-brand">
+        <img src="images/logo_LW.png" alt="Logo Lanzamiento Web">
+        <span>Lanzamiento<strong>Web</strong></span>
+      </a>
+      <p>© <span id="year">2026</span> Lanzamiento Web · Santiago Bueno</p>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/Lanzamiento.Web" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="js-whatsapp" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="mailto:lanzamientoweb25@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
   </footer>
 
-  <!-- === REDES SOCIALES FLOTANTES === -->
-  <div class="social-icons">
-    <a href="https://www.instagram.com/Lanzamiento.Web" target="_blank" title="Instagram">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" 
-           onerror="this.src='https://placehold.co/50x50/FFFFFF/C13584?text=IG'" alt="Instagram">
-    </a>
+  <!-- ========== BOTONES FLOTANTES ========== -->
+  <a href="#" class="wa-float js-whatsapp" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+  <button id="btnUp" aria-label="Volver arriba"><i class="fas fa-chevron-up"></i></button>
 
-    <a href="https://www.facebook.com/santi bueno" target="_blank" title="Facebook">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/1/1b/Facebook_icon.svg" 
-           onerror="this.src='https://placehold.co/50x50/FFFFFF/3b5998?text=FB'" alt="Facebook">
-    </a>
-
-    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=lanzamientoweb25@gmail.com" target="_blank" title="Gmail">
-  <img src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Gmail_icon_%282020%29.svg" 
-       onerror="this.src='https://placehold.co/50x50/FFFFFF/FF4500?text=Mail'" alt="Gmail">
-</a>
-  </div>
-
-  <!-- === MODAL DE CONFIRMACIÓN === -->
-  <div id="modal-confirmacion" class="modal">
-    <div class="modal-content">
-      <span class="close-button" onclick="cerrarModal()">&times;</span>
-      <i class="fab fa-whatsapp modal-icon"></i>
-      <h2>Confirmar Contacto</h2>
-      <p>Estás a punto de iniciar una conversación de WhatsApp para el 
-        <strong id="plan-seleccionado"></strong>.
-      </p>
-      <p>¿Deseas continuar?</p>
-      <div class="modal-actions">
-        <button class="modal-btn confirm-btn" onclick="redirigirAWhatsapp()">Sí, Contactar</button>
-        <button class="modal-btn cancel-btn" onclick="cerrarModal()">Cancelar</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- === SCRIPT === -->
   <script src="script.js"></script>
 </body>
 </html>

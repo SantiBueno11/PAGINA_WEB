@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lanzamiento Web – Páginas para emprendedores</title>
+
+  <!-- Fuentes y estilos -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Iconos de Font Awesome (para WhatsApp y otros) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+
+<body>
+  <!-- === INTRO ANIMADA === -->
+  <div id="intro">
+    <img src="images/logo_LW.png" alt="Logo LW" class="intro-logo">
+  </div>
+
+  <!-- === VIDEO DE FONDO === -->
+  <video autoplay muted loop id="video-fondo">
+    <source src="images/programacion_video.mp4" type="video/mp4">
+    Tu navegador no soporta videos en HTML5.
+  </video>
+
+  <header id="inicio">
+    <div class="header-content">
+      <img src="images/logo_LW.png" alt="Logo Lanzamiento Web" class="logo-lw">
+      <!-- ID AÑADIDO PARA TRADUCCIÓN -->
+      <h1 id="titulo">Lanzamiento Web</h1>
+      <!-- ID AÑADIDO PARA TRADUCCIÓN -->
+      <p id="subtitulo">Páginas web profesionales para emprendedores y pequeños negocios</p>
+    </div>
+    <!-- === SELECTOR DE IDIOMA === -->
+    <div class="language-selector">
+      <select id="language" onchange="cambiarIdioma()">
+        <option value="es" selected>🇪🇸 Español</option>
+        <option value="en">🇺🇸 English</option>
+      </select>
+    </div>
+  </header>
+
+  <!-- === SECCIÓN SOBRE MÍ (Info Principal) === -->
+  <section class="about">
+    <div class="about-container">
+      <div class="about-text">
+        <!-- ID AÑADIDO PARA TRADUCCIÓN -->
+        <h2 id="sobre-mi-titulo">Sobre mí</h2>
+        <!-- ID AÑADIDO PARA TRADUCCIÓN -->
+        <p id="sobre-mi-descripcion">
+          ¡Hola! Soy <strong>Santiago Bueno</strong>, tengo <strong>23 años</strong> y actualmente estoy 
+          estudiando la carrera de <strong>Tecnicatura Universitaria en Desarrollo de Software</strong>. 
+          Me apasiona crear páginas web modernas, funcionales y adaptadas a las necesidades de cada cliente. 
+          Busco ayudar a emprendedores y negocios a construir su presencia digital de una manera profesional 
+          y atractiva.
+        </p>
+      </div>
+      <div class="about-photo">
+        <img src="images/Yo.png" alt="Foto de Santiago Bueno" class="perfil-foto">
+      </div>
+    </div>
+  </section>
+
+  <!-- === NUEVO: SELECTOR DE SERVICIOS (Los Botones) === -->
+  <section id="servicios-selector" class="services-selector">
+    <h2 id="servicios-titulo">Mis Servicios</h2>
+    <div class="service-buttons">
+      
+      <!-- Botón 1: Páginas Web (Activo por defecto) -->
+      <button id="btn-web" class="service-btn active" onclick="showService('web')">
+        <i class="fas fa-code"></i> Páginas Web
+      </button>
+      
+      <!-- Botón 2: Edición de Video -->
+      <button id="btn-video" class="service-btn" onclick="showService('video')">
+        <i class="fas fa-video"></i> Edición de Video
+      </button>
+      
+      <!-- Botón 3: Flyers y Logos -->
+      <button id="btn-flyer" class="service-btn" onclick="showService('flyer')">
+        <i class="fas fa-palette"></i> Flyers y Logos
+      </button>
+
+    </div>
+  </section>
+
+  
+  <!-- === CONTENEDOR DE PESTAÑAS DE SERVICIOS === -->
+
+  <!-- Pestaña 1: Páginas Web (Tu contenido original) -->
+  <div id="web-content" class="service-content active">
+    <section class="services">
+      <!-- ID AÑADIDO PARA TRADUCCIÓN -->
+      <h2 id="paquetes-titulo">Mis Paquetes</h2>
+      <div class="cards">
+
+        <!-- Plan Básico -->
+        <div class="card basico">
+          <h3>Plan Básico</h3>
+          <ul>
+            <li>Página de presentación con logo y descripción</li>
+            <li>Sección de contacto con WhatsApp</li>
+            <li>Diseño adaptado a celulares</li>
+          </ul>
+          <div class="card-footer">
+            <div class="price">$100.000</div>
+            <p class="descripcion">
+              Ideal para quienes comienzan su presencia online. Incluye una página profesional
+              con tu logo, descripción y contacto por WhatsApp. Perfecto para mostrar tu negocio
+              de forma simple y moderna.
+            </p>
+            <!-- ONCLICK CORREGIDO -->
+            <button onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLSfyYumcDKm0TiTBAfMRjU7OWAuCFl1eRd24lPNiwvJhSok-yw/viewform?usp=dialog')">Contactar</button>
+          </div>
+        </div>
+
+        <!-- Plan Intermedio -->
+        <div class="card intermedio">
+          <h3>Plan Intermedio</h3>
+          <ul>
+            <li>Galería de productos o servicios</li>
+            <li>Enlaces a redes sociales</li>
+            <li>Diseño más personalizado</li>
+          </ul>
+          <div class="card-footer">
+            <div class="price">$200.000</div>
+            <p class="descripcion">
+              Pensado para quienes quieren dar un paso más. Agrega galería de productos,
+              redes sociales y un diseño más personalizado. Ideal para destacar tu marca con estilo.
+            </p>
+            <!-- ONCLICK CORREGIDO -->
+            <button onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLSdg1vK9OaNWqGwcNGLBNDItmAvuGtxCdYaiZPNzPdIzN_jFHQ/viewform?usp=dialog')">Contactar</button>
+          </div>
+        </div>
+
+        <!-- Plan Avanzado -->
+        <div class="card avanzado">
+          <h3>Plan Avanzado</h3>
+          <ul>
+            <li>Formulario avanzado o reservas</li>
+            <li>Animaciones y efectos visuales</li>
+            <li>Optimización de velocidad y soporte 30 días</li>
+          </ul>
+          <div class="card-footer">
+            <div class="price">$350.000</div>
+            <p class="descripcion">
+              Perfecto para negocios que buscan destacar. Incluye formularios avanzados,
+              animaciones, optimización y soporte técnico por 30 días. Tu web se verá moderna,
+              rápida y profesional.
+            </p>
+            <!-- ONCLICK CORREGIDO -->
+            <button onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLSdRutgYdUrljaLxOcoCDa2A1dao18XIzy7f9TtFFMrd-g9X3g/viewform?usp=dialog')">
+              Contactar
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <!-- Pestaña 2: Edición de Video (Contenido nuevo) -->
+  <div id="video-content" class="service-content">
+    <section class="services">
+      <h2 id="video-content-title">Edición de Video Profesional</h2>
+      
+      <!-- Se elimina el texto de placeholder y el plan de ejemplo -->
+      
+      <!-- INICIO: Nuevo contenido de planes de video -->
+      <div class="cards">
+
+        <!-- Plan Video Básico (Reel) -->
+        <div class="card basico">
+          <h3 id="video-basico-titulo">Plan Reel</h3>
+          <ul>
+            <li id="video-basico-li1">Edición de 1 video corto (hasta 1 min)</li>
+            <li id="video-basico-li2">Cortes y transiciones ágiles</li>
+            <li id="video-basico-li3">Música de fondo sin copyright</li>
+          </ul>
+          <div class="card-footer">
+            <div class="price">$50.000</div>
+            <p class="descripcion" id="video-basico-desc">
+              Perfecto para TikToks, Reels o Shorts. Edición ágil y moderna para captar la atención en redes sociales.
+            </p>
+            <!-- Se usa el mismo link de contacto que el Plan Básico Web -->
+            <button onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLSfyYumcDKm0TiTBAfMRjU7OWAuCFl1eRd24lPNiwvJhSok-yw/viewform?usp=dialog')">Contactar</button>
+          </div>
+        </div>
+
+        <!-- Plan Video Intermedio (Contenido) -->
+        <div class="card intermedio">
+          <h3 id="video-intermedio-titulo">Plan Contenido</h3>
+          <ul>
+            <li id="video-intermedio-li1">Edición video hasta 10 mins</li>
+            <li id="video-intermedio-li2">Corrección de color básica</li>
+            <li id="video-intermedio-li3">Gráficos y textos simples</li>
+          </ul>
+          <div class="card-footer">
+            <div class="price">$120.000</div>
+            <p class="descripcion" id="video-intermedio-desc">
+              Ideal para videos de YouTube, tutoriales o contenido corporativo. Un acabado profesional para tu canal.
+            </p>
+            <!-- Se usa el mismo link de contacto que el Plan Intermedio Web -->
+            <button onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLSdg1vK9OaNWqGwcNGLBNDItmAvuGtxCdYaiZPNzPdIzN_jFHQ/viewform?usp=dialog')">Contactar</button>
+          </div>
+        </div>
+
+        <!-- Plan Video Avanzado (Premium) -->
+        <div class="card avanzado">
+          <h3 id="video-avanzado-titulo">Plan Premium</h3>
+          <ul>
+            <li id="video-avanzado-li1">Edición avanzada (multicámara)</li>
+            <li id="video-avanzado-li2">Efectos visuales y motion graphics</li>
+            <li id="video-avanzado-li3">Corrección de color profesional</li>
+          </ul>
+          <div class="card-footer">
+            <div class="price">$250.000</div>
+            <p class="descripcion" id="video-avanzado-desc">
+              El paquete completo. Perfecto para videos musicales, anuncios o proyectos que requieren la máxima calidad.
+            </p>
+            <!-- Se usa el mismo link de contacto que el Plan Avanzado Web -->
+            <button onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLSdRutgYdUrljaLxOcoCDa2A1dao18XIzy7f9TtFFMrd-g9X3g/viewform?usp=dialog')">
+              Contactar
+            </button>
+          </div>
+        </div>
+
+      </div>
+      <!-- FIN: Nuevo contenido de planes de video -->
+
+    </section>
+  </div>
+
+  <!-- Pestaña 3: Flyers y Logos (Contenido nuevo) -->
+  <div id="flyer-content" class="service-content">
+    <section class="services">
+      <h2 id="flyer-content-title">Diseño Gráfico y Branding</h2>
+      <p id="flyer-content-desc" class="service-placeholder">
+        Creación de logos, flyers, banners y todo lo que necesitas para la identidad visual de tu marca. ¡Próximamente más detalles y precios!
+      </p>
+      <!-- Aquí puedes agregar tus planes de diseño -->
+      <div class="cards">
+        <!-- Ejemplo de plan de diseño -->
+        <div class="card basico"> <!-- Cambia el color si quieres -->
+          <h3>Pack Logo</h3>
+          <ul>
+            <li>Diseño de Logo (3 propuestas)</li>
+            <li>Manual de marca básico</li>
+            <li>Formatos para web y redes</li>
+          </ul>
+          <div class="card-footer">
+            <div class="price">$80.000</div>
+            <p class="descripcion">Define la identidad de tu marca.</p>
+            <button>Contactar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+
+  <!-- === PIE DE PÁGINA === -->
+  <footer>
+    <p>© 2025 LM Web Design | 
+      <a href="https://wa.me/2645875143" target="_blank">
+        Contactame por WhatsApp
+      </a>
+    </p>
+  </footer>
+
+  <!-- === REDES SOCIALES FLOTANTES === -->
+  <div class="social-icons">
+    <a href="https://www.instagram.com/Lanzamiento.Web" target="_blank" title="Instagram">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" 
+           onerror="this.src='https://placehold.co/50x50/FFFFFF/C13584?text=IG'" alt="Instagram">
+    </a>
+
+    <a href="https://www.facebook.com/santi bueno" target="_blank" title="Facebook">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/1/1b/Facebook_icon.svg" 
+           onerror="this.src='https://placehold.co/50x50/FFFFFF/3b5998?text=FB'" alt="Facebook">
+    </a>
+
+    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=lanzamientoweb25@gmail.com" target="_blank" title="Gmail">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Gmail_icon_%282020%29.svg" 
+           onerror="this.src='https://placehold.co/50x50/FFFFFF/FF4500?text=Mail'" alt="Gmail">
+    </a>
+  </div>
+
+  <!-- === NUEVO: BOTÓN SUBIR === -->
+  <a id="btnUp" onclick="scrollToTop()">
+    <i class="fas fa-chevron-up"></i>
+  </a>
+
+
+  <!-- === MODAL DE CONFIRMACIÓN (Sin cambios) === -->
+  <div id="modal-confirmacion" class="modal">
+    <div class="modal-content">
+      <span class="close-button" onclick="cerrarModal()">&times;</span>
+      <i class="fab fa-whatsapp modal-icon"></i>
+      <h2>Confirmar Contacto</h2>
+      <p>Estás a punto de iniciar una conversación de WhatsApp para el 
+        <strong id="plan-seleccionado"></strong>.
+      </p>
+      <p>¿Deseas continuar?</p>
+      <div class="modal-actions">
+        <button class="modal-btn confirm-btn" onclick="redirigirAWhatsapp()">Sí, Contactar</button>
+        <button class="modal-btn cancel-btn" onclick="cerrarModal()">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- === SCRIPT === -->
+  <script src="script.js"></script>
+</body>
+</html>
