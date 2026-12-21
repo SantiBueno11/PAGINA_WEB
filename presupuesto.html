@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Pedí tu presupuesto | Lanzamiento Web</title>
+<link rel="icon" href="images/logo_LW.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#05070d;--cyan:#00e5ff;--violet:#a855f7;--text:#eef2f7;--muted:#9aa6b8;--glass:rgba(12,18,30,.62);--border:rgba(255,255,255,.08);--radius:20px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Poppins,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.5;
+    background-image:radial-gradient(circle at 15% 0%,rgba(0,229,255,.12),transparent 45%),radial-gradient(circle at 90% 30%,rgba(168,85,247,.12),transparent 45%)}
+  .wrap{max-width:760px;margin:0 auto;padding:40px 20px 80px}
+  header{text-align:center;margin-bottom:32px}
+  header img{width:84px;height:auto;margin-bottom:12px}
+  h1{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:700}
+  h1 span{color:var(--cyan)}
+  header p{color:var(--muted);margin-top:8px}
+  .progress{height:6px;background:var(--border);border-radius:9px;margin:24px 0 8px;overflow:hidden}
+  .progress div{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet));transition:width .3s}
+  .step-label{color:var(--muted);font-size:.85rem;text-align:right}
+  fieldset{border:1px solid var(--border);background:var(--glass);backdrop-filter:blur(10px);border-radius:var(--radius);padding:26px 22px;margin-top:20px}
+  legend{font-weight:600;font-size:1.1rem;padding:0 8px;color:var(--cyan)}
+  .q{margin-top:18px}
+  .q:first-of-type{margin-top:6px}
+  label.t{display:block;font-weight:500;margin-bottom:6px}
+  .hint{color:var(--muted);font-size:.82rem;font-weight:400}
+  input[type=text],input[type=tel],input[type=email],input[type=url],input[type=date],textarea,select{
+    width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:rgba(255,255,255,.04);
+    color:var(--text);font:inherit;outline:none;transition:border-color .2s}
+  input:focus,textarea:focus,select:focus{border-color:var(--cyan)}
+  select option{background:#0c121e}
+  textarea{min-height:90px;resize:vertical}
+  .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+  .opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--border);border-radius:12px;cursor:pointer;transition:.2s;font-size:.93rem}
+  .opt:hover{border-color:rgba(0,229,255,.4)}
+  .opt input{accent-color:var(--cyan);margin-top:4px}
+  .opt:has(input:checked){border-color:var(--cyan);background:rgba(0,229,255,.08)}
+  .req{color:var(--cyan)}
+  .err{border-color:#ff5d73!important}
+  .msg-err{color:#ff8b9b;font-size:.85rem;margin-top:12px;display:none;text-align:center}
+  .actions{margin-top:26px;display:flex;flex-direction:column;align-items:center;gap:10px}
+  button{font:inherit;font-weight:600;border:none;border-radius:999px;padding:14px 30px;cursor:pointer;transition:.2s}
+  .send{background:linear-gradient(90deg,var(--cyan),var(--violet));color:#05070d;font-size:1.05rem}
+  .send:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,229,255,.25)}
+  .copy{background:transparent;color:var(--muted);border:1px solid var(--border);font-size:.9rem;padding:10px 20px}
+  .note{color:var(--muted);font-size:.82rem;text-align:center;max-width:460px}
+  .done{display:none;text-align:center;margin-top:30px;padding:30px;border:1px solid var(--cyan);border-radius:var(--radius);background:var(--glass)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="images/logo_LW.png" alt="Lanzamiento Web">
+    <h1>Contame sobre <span>tu página</span></h1>
+    <p>Completá lo que sepas, no hace falta tener todo claro. Con esto te armo un presupuesto a medida.</p>
+  </header>
+
+  <div class="progress"><div id="bar"></div></div>
+  <div class="step-label" id="cnt">0 de 6 secciones</div>
+
+  <form id="f" novalidate>
+    <fieldset data-sec>
+      <legend>1. Sobre vos</legend>
+      <div class="q"><label class="t">Nombre <span class="req">*</span></label><input type="text" name="Nombre" required></div>
+      <div class="q"><label class="t">Nombre del negocio o proyecto <span class="req">*</span></label><input type="text" name="Negocio" required></div>
+      <div class="q"><label class="t">¿A qué se dedica? <span class="req">*</span> <span class="hint">Qué vendés u ofrecés, y a quién</span></label><textarea name="Rubro" required></textarea></div>
+      <div class="q"><label class="t">WhatsApp o teléfono</label><input type="tel" name="Contacto"></div>
+      <div class="q"><label class="t">Redes del negocio <span class="hint">Instagram, Facebook, etc.</span></label><input type="text" name="Redes"></div>
+    </fieldset>
+
+    <fieldset data-sec>
+      <legend>2. La página</legend>
+      <div class="q"><label class="t">¿Qué tipo de página necesitás? <span class="req">*</span></label>
+        <div class="opts" data-group="Tipo de página" data-required>
+          <label class="opt"><input type="radio" name="tipo" value="Una sola página de presentación (landing)">Una sola página de presentación</label>
+          <label class="opt"><input type="radio" name="tipo" value="Página institucional con varias secciones">Institucional con varias secciones</label>
+          <label class="opt"><input type="radio" name="tipo" value="Catálogo de productos (pedidos por WhatsApp)">Catálogo de productos con pedidos por WhatsApp</label>
+          <label class="opt"><input type="radio" name="tipo" value="Tienda online con pagos">Tienda online con pagos</label>
+          <label class="opt"><input type="radio" name="tipo" value="Sistema de turnos o reservas">Turnos o reservas</label>
+          <label class="opt"><input type="radio" name="tipo" value="No sé, que me recomiende">No sé, recomendame vos</label>
+        </div></div>
+      <div class="q"><label class="t">¿Qué querés lograr con la página? <span class="req">*</span></label>
+        <div class="opts" data-group="Objetivo" data-required>
+          <label class="opt"><input type="checkbox" value="Conseguir más clientes">Conseguir más clientes</label>
+          <label class="opt"><input type="checkbox" value="Vender online">Vender online</label>
+          <label class="opt"><input type="checkbox" value="Verse más profesional">Verse más profesional</label>
+          <label class="opt"><input type="checkbox" value="Mostrar trabajos o productos">Mostrar trabajos o productos</label>
+          <label class="opt"><input type="checkbox" value="Recibir consultas o turnos">Recibir consultas o turnos</label>
+          <label class="opt"><input type="checkbox" value="Aparecer en Google">Aparecer en Google</label>
+        </div></div>
+      <div class="q"><label class="t">¿Qué secciones te imaginás?</label>
+        <div class="opts" data-group="Secciones">
+          <label class="opt"><input type="checkbox" value="Inicio">Inicio</label>
+          <label class="opt"><input type="checkbox" value="Quiénes somos">Quiénes somos</label>
+          <label class="opt"><input type="checkbox" value="Servicios">Servicios</label>
+          <label class="opt"><input type="checkbox" value="Productos / catálogo">Productos o catálogo</label>
+          <label class="opt"><input type="checkbox" value="Galería de fotos">Galería de fotos</label>
+          <label class="opt"><input type="checkbox" value="Precios">Precios</label>
+          <label class="opt"><input type="checkbox" value="Opiniones de clientes">Opiniones de clientes</label>
+          <label class="opt"><input type="checkbox" value="Preguntas frecuentes">Preguntas frecuentes</label>
+          <label class="opt"><input type="checkbox" value="Contacto y ubicación">Contacto y ubicación</label>
+          <label class="opt"><input type="checkbox" value="Blog / novedades">Blog o novedades</label>
+        </div></div>
+      <div class="q"><label class="t">Otra sección que quieras</label><input type="text" name="Otras secciones"></div>
+    </fieldset>
+
+    <fieldset data-sec>
+      <legend>3. Funciones</legend>
+      <div class="q"><label class="t">¿Qué tiene que poder hacer la página?</label>
+        <div class="opts" data-group="Funciones">
+          <label class="opt"><input type="checkbox" value="Botón de WhatsApp">Botón de WhatsApp</label>
+          <label class="opt"><input type="checkbox" value="Formulario de contacto">Formulario de contacto</label>
+          <label class="opt"><input type="checkbox" value="Mapa de Google">Mapa de Google</label>
+          <label class="opt"><input type="checkbox" value="Carrito de compras">Carrito de compras</label>
+          <label class="opt"><input type="checkbox" value="Pagos online (Mercado Pago)">Pagos online (Mercado Pago)</label>
+          <label class="opt"><input type="checkbox" value="Reserva de turnos">Reserva de turnos</label>
+          <label class="opt"><input type="checkbox" value="Español e inglés">Español e inglés</label>
+          <label class="opt"><input type="checkbox" value="Videos">Videos</label>
+          <label class="opt"><input type="checkbox" value="Enlaces a redes">Enlaces a redes</label>
+          <label class="opt"><input type="checkbox" value="Poder editar yo mismo los productos o textos">Poder editar yo mismo productos o textos</label>
+        </div></div>
+      <div class="q"><label class="t">Si vendés productos, ¿cuántos más o menos?</label>
+        <select name="Cantidad de productos"><option value="">Elegí una opción</option><option>No vendo productos</option><option>Menos de 20</option><option>Entre 20 y 100</option><option>Más de 100</option></select></div>
+    </fieldset>
+
+    <fieldset data-sec>
+      <legend>4. Lo que ya tenés</legend>
+      <div class="q"><label class="t">Marcá lo que ya tenés listo</label>
+        <div class="opts" data-group="Ya tiene">
+          <label class="opt"><input type="checkbox" value="Logo">Logo</label>
+          <label class="opt"><input type="checkbox" value="Fotos propias">Fotos propias</label>
+          <label class="opt"><input type="checkbox" value="Textos">Textos</label>
+          <label class="opt"><input type="checkbox" value="Dominio (.com / .com.ar)">Dominio (.com o .com.ar)</label>
+          <label class="opt"><input type="checkbox" value="Una página vieja">Una página vieja</label>
+          <label class="opt"><input type="checkbox" value="Nada todavía">Nada todavía</label>
+        </div></div>
+      <div class="q"><label class="t">¿Necesitás que te haga algo de esto?</label>
+        <div class="opts" data-group="Necesita además">
+          <label class="opt"><input type="checkbox" value="Logo">Logo</label>
+          <label class="opt"><input type="checkbox" value="Textos de la página">Textos de la página</label>
+          <label class="opt"><input type="checkbox" value="Flyers para redes">Flyers para redes</label>
+          <label class="opt"><input type="checkbox" value="Videos para redes">Videos para redes</label>
+          <label class="opt"><input type="checkbox" value="Ayuda para comprar el dominio">Ayuda para comprar el dominio</label>
+        </div></div>
+    </fieldset>
+
+    <fieldset data-sec>
+      <legend>5. Estilo</legend>
+      <div class="q"><label class="t">Páginas que te gusten <span class="hint">Pegá links y contame qué te gusta de cada una</span></label><textarea name="Referencias"></textarea></div>
+      <div class="q"><label class="t">Colores de tu marca o que te gusten</label><input type="text" name="Colores"></div>
+      <div class="q"><label class="t">¿Cómo querés que se sienta la página?</label>
+        <div class="opts" data-group="Estilo">
+          <label class="opt"><input type="checkbox" value="Moderna">Moderna</label>
+          <label class="opt"><input type="checkbox" value="Elegante">Elegante</label>
+          <label class="opt"><input type="checkbox" value="Simple y limpia">Simple y limpia</label>
+          <label class="opt"><input type="checkbox" value="Colorida y divertida">Colorida y divertida</label>
+          <label class="opt"><input type="checkbox" value="Seria y profesional">Seria y profesional</label>
+        </div></div>
+    </fieldset>
+
+    <fieldset data-sec>
+      <legend>6. Tiempos y presupuesto</legend>
+      <div class="q"><label class="t">¿Para cuándo la necesitás?</label>
+        <select name="Plazo"><option value="">Elegí una opción</option><option>Lo antes posible</option><option>En 2 a 4 semanas</option><option>En 1 o 2 meses</option><option>Sin apuro</option></select></div>
+      <div class="q"><label class="t">¿Tenés un presupuesto pensado? <span class="hint">Opcional, me ayuda a recomendarte lo que mejor te sirve</span></label><input type="text" name="Presupuesto pensado"></div>
+      <div class="q"><label class="t">¿Querés que después me encargue de actualizarla?</label>
+        <select name="Mantenimiento"><option value="">Elegí una opción</option><option>Sí, todos los meses</option><option>Solo cuando haga falta</option><option>No, la manejo yo</option><option>No sé todavía</option></select></div>
+      <div class="q"><label class="t">¿Algo más que quieras contarme?</label><textarea name="Comentarios"></textarea></div>
+    </fieldset>
+
+    <div class="msg-err" id="err">Completá los campos marcados con * para poder enviarlo.</div>
+    <div class="actions">
+      <button type="submit" class="send">Enviar por WhatsApp</button>
+      <button type="button" class="copy" id="copy">Copiar respuestas</button>
+      <p class="note">Al enviar se abre WhatsApp con tus respuestas listas. Solo tenés que tocar enviar.</p>
+    </div>
+  </form>
+
+  <div class="done" id="done">
+    <h2>¡Gracias!</h2>
+    <p style="color:var(--muted);margin-top:8px">Si WhatsApp no se abrió, tocá "Copiar respuestas" y mandámelas al +54 9 264 587-5143.</p>
+  </div>
+</div>
+
+<script>
+const PHONE='5492645875143';
+const f=document.getElementById('f'),secs=[...document.querySelectorAll('[data-sec]')];
+
+function build(){
+  const out=['*Pedido de presupuesto - Lanzamiento Web*',''];
+  secs.forEach(s=>{
+    const lines=[];
+    s.querySelectorAll('.q').forEach(q=>{
+      const g=q.querySelector('[data-group]');
+      if(g){const v=[...g.querySelectorAll('input:checked')].map(i=>i.value);if(v.length)lines.push('- '+g.dataset.group+': '+v.join(', '));return;}
+      const el=q.querySelector('input,textarea,select');const v=el.value.trim();
+      if(v)lines.push('- '+el.name+': '+v);
+    });
+    if(lines.length){out.push('*'+s.querySelector('legend').textContent.replace(/^\d+\.\s*/,'')+'*',...lines,'');}
+  });
+  return out.join('\n').trim();
+}
+function valid(){
+  let ok=true;
+  f.querySelectorAll('[required]').forEach(el=>{const bad=!el.value.trim();el.classList.toggle('err',bad);if(bad)ok=false;});
+  f.querySelectorAll('[data-required]').forEach(g=>{const bad=!g.querySelector('input:checked');g.querySelectorAll('.opt').forEach(o=>o.classList.toggle('err',bad));if(bad)ok=false;});
+  document.getElementById('err').style.display=ok?'none':'block';
+  if(!ok)f.querySelector('.err')?.scrollIntoView({behavior:'smooth',block:'center'});
+  return ok;
+}
+function progress(){
+  const n=secs.filter(s=>[...s.querySelectorAll('input[type=text],input[type=tel],textarea,select')].some(e=>e.value.trim())||s.querySelector('input:checked')).length;
+  document.getElementById('bar').style.width=(n/secs.length*100)+'%';
+  document.getElementById('cnt').textContent=n+' de '+secs.length+' secciones';
+}
+f.addEventListener('input',()=>{progress();f.querySelectorAll('.err').forEach(e=>{if(e.value?.trim()||e.closest('[data-required]')?.querySelector('input:checked'))e.classList.remove('err')});});
+f.addEventListener('submit',e=>{
+  e.preventDefault();if(!valid())return;
+  window.open('https://wa.me/'+PHONE+'?text='+encodeURIComponent(build()),'_blank');
+  document.getElementById('done').style.display='block';
+});
+document.getElementById('copy').addEventListener('click',async e=>{
+  try{await navigator.clipboard.writeText(build());e.target.textContent='¡Copiado!';}catch{e.target.textContent='No se pudo copiar';}
+  setTimeout(()=>e.target.textContent='Copiar respuestas',2000);
+});
+</script>
+</body>
+</html>
